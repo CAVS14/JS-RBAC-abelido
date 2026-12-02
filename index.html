@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3f6f3">
+  <title>Sign in | ClearDay Appointments</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="login-page">
+  <main class="login-layout">
+    <section class="login-intro">
+      <a class="brand" href="index.html"><span class="brand-mark">C</span> ClearDay</a>
+      <p class="eyebrow">APPOINTMENTS, MADE SIMPLE</p>
+      <h1>Your time matters.<br>Make it count.</h1>
+      <p class="intro-copy">A simple place to book appointments and keep your day on track.</p>
+      <div class="intro-note">
+        <span class="note-icon" aria-hidden="true">✓</span>
+        <span>Book, manage, and follow up on appointments in one place.</span>
+      </div>
+    </section>
+
+    <section class="login-card" aria-labelledby="login-title">
+      <p class="eyebrow">WELCOME BACK</p>
+      <h2 id="login-title">Sign in to your account</h2>
+      <p class="muted">Use one of the demo accounts below to get started.</p>
+      <form id="login-form">
+        <label for="username">Username</label>
+        <input id="username" name="username" autocomplete="username" placeholder="Enter your username" required>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+        <button class="button button-primary button-full" type="submit">Sign in <span aria-hidden="true">→</span></button>
+      </form>
+      <p id="message" class="form-message" role="status" aria-live="polite"></p>
+      <div class="demo-accounts">
+        <p class="demo-heading">DEMO ACCOUNTS</p>
+        <p><strong>Admin</strong><span>admin / admin123</span></p>
+        <p><strong>Staff</strong><span>staff / staff123</span></p>
+        <p><strong>Patient</strong><span>patient / patient123</span></p>
+      </div>
+      <p class="security-note">Demo only: accounts and appointments are stored in this browser.</p>
+    </section>
+  </main>
+  <script src="js/auth.js"></script>
+  <script>
+    const savedSession = getSession();
+    if (savedSession) {
+      openDashboard(savedSession.role);
+    }
+
+    document.getElementById("login-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value;
+      const session = login(username, password);
+      const message = document.getElementById("message");
+
+      if (session) {
+        openDashboard(session.role);
+      } else {
+        message.textContent = "That username and password don't match. Please try again.";
+        message.classList.add("is-error");
+      }
+    });
+  </script>
+</body>
+</html>

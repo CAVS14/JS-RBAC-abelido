@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff dashboard | ClearDay</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-role="staff">
+  <header class="app-header">
+    <div class="header-inner">
+      <a class="brand" href="staff-dashboard.html"><span class="brand-mark">C</span> ClearDay</a>
+      <div class="header-actions">
+        <div class="user-chip"><span class="avatar" id="account-avatar"></span><span id="account-name"></span></div>
+        <button class="button button-secondary" id="logout" type="button">Sign out</button>
+      </div>
+    </div>
+  </header>
+  <main class="app-main">
+    <div class="page-heading">
+      <div><p class="eyebrow">STAFF WORKSPACE</p><h1>Appointment schedule</h1><p>Review incoming bookings and keep appointment statuses up to date.</p></div>
+    </div>
+    <section class="stats-grid" id="stats" aria-label="Appointment summary"></section>
+    <p class="toast" id="app-message" role="status" aria-live="polite"></p>
+    <section class="panel">
+      <div class="panel-header"><h2>All appointments</h2><p>Confirm, complete, or cancel bookings.</p></div>
+      <div id="appointment-list"></div>
+    </section>
+  </main>
+  <script src="../js/auth.js"></script>
+  <script src="../js/appointments.js"></script>
+</body>
+</html>
